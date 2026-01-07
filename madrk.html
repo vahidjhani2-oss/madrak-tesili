@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سامانه استعلام مدرک تحصیلی</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Tahoma', sans-serif;
+    background: #e0e7ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* کانتینر اصلی */
+.container {
+    width: 95%;
+    max-width: 450px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    text-align: center;
+    transition: all 0.5s ease;
+}
+
+/* تیتر */
+h2 {
+    margin-bottom: 20px;
+    color: #1e3a8a;
+}
+
+/* فرم‌ها */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* دکمه */
+button {
+    padding: 12px;
+    width: 100%;
+    background: #1e3a8a;
+    color: #fff;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size: 15px;
+    margin-top:10px;
+}
+
+button:hover {
+    background: #374bb5;
+}
+
+/* پیام شکیبا باشید */
+.waitMessage {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1e3a8a;
+    animation: rotate 1s linear infinite;
+}
+
+/* چرخش کوچک */
+@keyframes rotate {
+    0%{transform:rotate(0deg);}
+    50%{transform:rotate(10deg);}
+    100%{transform:rotate(0deg);}
+}
+
+/* پیام نهایی */
+.finalMessage {
+    font-size: 16px;
+    color: #1e3a8a;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* ریسپانسیو موبایل */
+@media(max-width:480px){
+    .container{
+        padding:20px;
+    }
+    h2{
+        font-size:20px;
+    }
+    .waitMessage{
+        font-size:16px;
+    }
+    .finalMessage{
+        font-size:14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="pageContainer">
+    <!-- صفحه اول -->
+    <div id="page1">
+        <h2>سامانه استعلام مدرک تحصیلی</h2>
+        <input type="text" id="nationalCode" placeholder="کد ملی">
+        <input type="date" id="birthDate" placeholder="تاریخ تولد">
+        <input type="text" id="firstName" placeholder="نام">
+        <input type="text" id="fatherName" placeholder="نام پدر">
+        <button onclick="goToWaitPage()">ثبت اطلاعات</button>
+    </div>
+
+    <!-- صفحه دوم: شکیبا باشید -->
+    <div id="page2" style="display:none;">
+        <h2 class="waitMessage">لطفاً شکیبا باشید...</h2>
+    </div>
+
+    <!-- صفحه سوم: پیام رسمی -->
+    <div id="page3" style="display:none;">
+        <h2>پیام رسمی ثبت مدرک</h2>
+        <p class="finalMessage">
+        بدین وسیله تأیید می‌گردد که اطلاعات وارد شده توسط کاربر در سامانه ثبت و بررسی گردیده است.
+        ثبت مدرک تحصیلی فوق در پایگاه داده سازمان مربوطه با موفقیت انجام شده و تمامی اطلاعات مطابق با مقررات و قوانین جاری کشور مورد تأیید قرار می‌گیرد.
+        هرگونه استفاده از اطلاعات بدون مجوز قانونی پیگرد قانونی خواهد داشت.
+        </p>
+    </div>
+</div>
+
+<script>
+function goToWaitPage(){
+    // مخفی کردن صفحه اول
+    document.getElementById("page1").style.display="none";
+    // نمایش صفحه شکیبا باشید
+    document.getElementById("page2").style.display="block";
+
+    // بعد ۴ ثانیه به صفحه سوم برو
+    setTimeout(function(){
+        document.getElementById("page2").style.display="none";
+        document.getElementById("page3").style.display="block";
+    },4000);
+}
+</script>
+
+</body>
+</html>
